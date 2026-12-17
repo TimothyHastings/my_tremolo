@@ -1,0 +1,74 @@
+cmake_minimum_required(VERSION 4.4)
+project(my_tremolo)
+
+set(CMAKE_CXX_STANDARD 14)
+
+include_directories(complete/examples/Coordinates)
+include_directories(complete/examples/GuiAndAudioThreadIdPrinting)
+include_directories(complete/examples/GuiThreadIdPrinting)
+include_directories(complete/examples/Justifications)
+include_directories(complete/examples/LongRunningTask)
+include_directories(complete/examples/UserEventHandlers)
+include_directories(complete/test/source)
+include_directories(complete/tremolo_plugin)
+include_directories(complete/tremolo_plugin/include)
+include_directories(complete/tremolo_plugin/include/Tremolo)
+include_directories(complete/tremolo_plugin/include/Tremolo/detail)
+include_directories(todo/test/source)
+include_directories(todo/tremolo_plugin)
+include_directories(todo/tremolo_plugin/include)
+include_directories(todo/tremolo_plugin/include/Tremolo)
+
+add_executable(my_tremolo
+        complete/examples/Coordinates/MainComponent.h
+        complete/examples/GuiAndAudioThreadIdPrinting/MainComponent.h
+        complete/examples/GuiThreadIdPrinting/MainComponent.h
+        complete/examples/Justifications/MainComponent.h
+        complete/examples/LongRunningTask/MainComponent.h
+        complete/examples/LongRunningTask/MainComponent_solution.h
+        complete/examples/UserEventHandlers/MainComponent.h
+        complete/examples/Main.cpp
+        complete/test/source/detail/StridedQueueTest.cpp
+        complete/test/source/BypassTransitionSmootherTest.cpp
+        complete/test/source/JsonSerializerTest.cpp
+        complete/test/source/PluginProcessorTest.cpp
+        complete/test/source/TestUtils.h
+        complete/test/source/TremoloTest.cpp
+        complete/tremolo_plugin/include/Tremolo/detail/StridedQueue.h
+        complete/tremolo_plugin/include/Tremolo/BypassTransitionSmoother.h
+        complete/tremolo_plugin/include/Tremolo/CustomLookAndFeel.h
+        complete/tremolo_plugin/include/Tremolo/JsonSerializer.h
+        complete/tremolo_plugin/include/Tremolo/LfoVisualizer.h
+        complete/tremolo_plugin/include/Tremolo/MessageOnClick.h
+        complete/tremolo_plugin/include/Tremolo/Parameters.h
+        complete/tremolo_plugin/include/Tremolo/PluginEditor.h
+        complete/tremolo_plugin/include/Tremolo/PluginProcessor.h
+        complete/tremolo_plugin/include/Tremolo/SampleFifo.h
+        complete/tremolo_plugin/include/Tremolo/Tremolo.h
+        complete/tremolo_plugin/source/CustomLookAndFeel.cpp
+        complete/tremolo_plugin/source/JsonSerializer.cpp
+        complete/tremolo_plugin/source/LfoVisualizer.cpp
+        complete/tremolo_plugin/source/Parameters.cpp
+        complete/tremolo_plugin/source/PluginEditor.cpp
+        complete/tremolo_plugin/source/PluginProcessor.cpp
+        complete/tremolo_plugin/tremolo_plugin.cpp
+        complete/tremolo_plugin/tremolo_plugin.h
+        todo/test/source/BypassTransitionSmootherTest.cpp
+        todo/test/source/JsonSerializerTest.cpp
+        todo/test/source/PluginProcessorTest.cpp
+        todo/test/source/TestUtils.h
+        todo/test/source/TremoloTest.cpp
+        todo/tremolo_plugin/include/Tremolo/BypassTransitionSmoother.h
+        todo/tremolo_plugin/include/Tremolo/CustomLookAndFeel.h
+        todo/tremolo_plugin/include/Tremolo/JsonSerializer.h
+        todo/tremolo_plugin/include/Tremolo/Parameters.h
+        todo/tremolo_plugin/include/Tremolo/PluginEditor.h
+        todo/tremolo_plugin/include/Tremolo/PluginProcessor.h
+        todo/tremolo_plugin/include/Tremolo/Tremolo.h
+        todo/tremolo_plugin/source/CustomLookAndFeel.cpp
+        todo/tremolo_plugin/source/JsonSerializer.cpp
+        todo/tremolo_plugin/source/Parameters.cpp
+        todo/tremolo_plugin/source/PluginEditor.cpp
+        todo/tremolo_plugin/source/PluginProcessor.cpp
+        todo/tremolo_plugin/tremolo_plugin.cpp
+        todo/tremolo_plugin/tremolo_plugin.h)
