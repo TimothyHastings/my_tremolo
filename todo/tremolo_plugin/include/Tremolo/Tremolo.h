@@ -4,8 +4,8 @@ namespace tremolo {
 class Tremolo {
 public:
   Tremolo(){
-    lfo.setFrequency(5.f /*Hz */, true);
-    // lfo.setFrequency(440.0, true);  // Test with 440 Hz
+    //lfo.setFrequency(5.f /*Hz */, true);
+    lfo.setFrequency(440.0, true);  // Test with 440 Hz
   }
   void prepare(double sampleRate, int expectedMaxFramesPerBlock) {
     const juce::dsp::ProcessSpec processSpec{
@@ -22,7 +22,9 @@ public:
       // Generate the LFO value
       const auto lfoValue = lfo.processSample(0.f);
 
-      // TODO:Calculate the modulation value
+      // Calculate modulation depth and value
+      constexpr auto modulationDepth = 0.4f;
+      const auto modulationValue = modulationDepth + (lfoValue + 1.f);
 
       // for each channel sample in the frame
       for (const auto channelIndex :
@@ -31,8 +33,8 @@ public:
         const auto inputSample = buffer.getSample(channelIndex, frameIndex);
 
         // modulate the sample
-        const auto outputSample = inputSample;
-        //const auto outputSample = 0.1f * lfoValue;  // Test
+        //const auto outputSample = inputSample * modulationValue;
+        const auto outputSample = 0.1f * lfoValue;  // Test
 
         // set the output sample
         buffer.setSample(channelIndex, frameIndex, outputSample);
