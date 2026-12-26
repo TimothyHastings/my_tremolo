@@ -19,6 +19,13 @@ namespace tremolo {
       jassert(waveform == LfoWaveform::sine || waveform == LfoWaveform::triangle);
       lfoToSet = waveform;
     }
+
+    void setModeulationRate(float rate) {
+      for (auto& lfo : lfos) {
+        lfo.setFrequency(rate);
+      }
+    }
+
     void prepare(double sampleRate, int expectedMaxFramesPerBlock) {
       const juce::dsp::ProcessSpec processSpec{
         .sampleRate = sampleRate,
