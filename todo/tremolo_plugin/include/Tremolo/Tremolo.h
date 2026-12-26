@@ -42,13 +42,13 @@ namespace tremolo {
         const auto lfoValue=getNextLfoValue();
 
         // Calculate modulation depth and value
-        //constexpr auto modulationDepth = 0.4f;
+        constexpr auto modulationDepth = 0.4f;
         // Set higher for guaranteed amplitude.
-        constexpr auto modulationDepth = 0.8f;
+        //constexpr auto modulationDepth = 0.8f;
         //const auto modulationValue = modulationDepth + lfoValue + 1.f;
         // Guarantee output sample has the same or lower amplitude to the input signal.
-        const auto halfDepth = 0.5f * modulationDepth;
-        const auto modulationValue = halfDepth * lfoValue + (1.0f - halfDepth);
+        //const auto halfDepth = 0.5f * modulationDepth;
+        const auto modulationValue = modulationDepth * lfoValue + 1.f;;
 
 
         // for each channel sample in the frame
