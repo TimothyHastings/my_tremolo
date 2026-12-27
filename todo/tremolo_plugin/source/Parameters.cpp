@@ -52,8 +52,8 @@ namespace tremolo {
   Parameters::Parameters(juce::AudioProcessor& processor)
       : rate{createModulationRateParameter(processor)},
         bypassed{createBypassedParameter(processor)},
-        gain{createGainParameter(processor)}
-        //waveform{createWaveformParameter(processor)}
+        gain{createGainParameter(processor)},
+        waveform{createWaveformParameter(processor)}
 
         {}
 }  // namespace tremolo
