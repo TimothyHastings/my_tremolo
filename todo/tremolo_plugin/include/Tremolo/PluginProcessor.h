@@ -38,8 +38,11 @@ public:
 private:
   // TODO: add parameters
   Parameters parameters{*this};
-  Tremolo tremolo;
 
+  BypassTransitionSmoother bassTransitionSmoother;
+
+  Tremolo tremolo;
+  BypassTransitionSmoother bypassTransitionSmoother;
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PluginProcessor)
 };
 }  // namespace tremolo

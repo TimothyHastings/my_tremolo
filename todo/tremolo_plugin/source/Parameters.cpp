@@ -42,5 +42,5 @@ namespace tremolo {
       : rate{createModulationRateParameter(processor)},
         bypassed{createBypassedParameter(processor)}
         //waveform{createWaveformParameter(processor)}
-        {};
+        {}
 }  // namespace tremolo

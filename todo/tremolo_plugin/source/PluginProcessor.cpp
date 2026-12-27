@@ -55,6 +55,12 @@ void PluginProcessor::prepareToPlay(double sampleRate,
   // Use this method as the place to do any pre-playback
   // initialization that you need, e.g., allocate memory.
 
+  bypassTransitionSmoother.prepare(
+      {.sampleRate = sampleRate,
+       .maximumBlockSize = static_cast<uint32_t>(expectedMaxFramesPerBlock),
+       .numChannels = static_cast<uint32_t>(juce::jmax(
+           getTotalNumInputChannels(), getTotalNumOutputChannels()))});
+
   tremolo.prepare(sampleRate, expectedMaxFramesPerBlock);
 }
 
@@ -63,6 +69,7 @@ void PluginProcessor::releaseResources() {
   // spare memory, etc.
 
   tremolo.reset();
+  bypassTransitionSmoother.reset();
 }
 
 bool PluginProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const {
@@ -104,13 +111,18 @@ void PluginProcessor::processBlock(juce::AudioBuffer<float>& buffer,
 
   // TODO: update parameters
   tremolo.setModeulationRate(parameters.rate.get());
+  bypassTransitionSmoother.setBypass(parameters.bypassed);
   // TODO: check for bypass
-  if (parameters.bypassed.get()) {
+  if (parameters.bypassed.get() && !bypassTransitionSmoother.isTransitioning()) {
     return;
   }
 
+  bypassTransitionSmoother.setDryBuffer(buffer);
+
   // apply tremolo
   tremolo.process(buffer);
+
+  bypassTransitionSmoother.mixToWetBuffer(buffer);
 }
 
 bool PluginProcessor::hasEditor() const {
