@@ -27,6 +27,17 @@ namespace tremolo {
               juce::ParameterID{"bypassed", versionHint}, "MyBypass", false));
     }
 
+      juce::AudioParameterFloat& createGainParameter(
+          juce::AudioProcessor& processor) {
+        constexpr auto versionHint = 1;
+        return addParameterToProcessor(
+            processor,
+            std::make_unique<juce::AudioParameterFloat>(
+                juce::ParameterID{"gain", versionHint}, "Gain Adjust",
+                juce::NormalisableRange<float> (0.0f, 1.0f), // parameter range
+                  0.5f));
+    }
+
     juce::AudioParameterChoice& createWaveformParameter(
         juce::AudioProcessor& processor) {
       constexpr auto versionHint = 1;
@@ -40,7 +51,9 @@ namespace tremolo {
 
   Parameters::Parameters(juce::AudioProcessor& processor)
       : rate{createModulationRateParameter(processor)},
-        bypassed{createBypassedParameter(processor)}
+        bypassed{createBypassedParameter(processor)},
+        gain{createGainParameter(processor)}
         //waveform{createWaveformParameter(processor)}
+
         {}
 }  // namespace tremolo

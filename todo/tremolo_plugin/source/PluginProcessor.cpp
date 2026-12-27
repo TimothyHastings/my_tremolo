@@ -54,6 +54,7 @@ void PluginProcessor::prepareToPlay(double sampleRate,
                                     int expectedMaxFramesPerBlock) {
   // Use this method as the place to do any pre-playback
   // initialization that you need, e.g., allocate memory.
+  previousGain = parameters.gain;
 
   bypassTransitionSmoother.prepare(
       {.sampleRate = sampleRate,
@@ -112,10 +113,26 @@ void PluginProcessor::processBlock(juce::AudioBuffer<float>& buffer,
   // TODO: update parameters
   tremolo.setModeulationRate(parameters.rate.get());
   bypassTransitionSmoother.setBypass(parameters.bypassed);
+  buffer.applyGain(parameters.gain.get());
   // TODO: check for bypass
   if (parameters.bypassed.get() && !bypassTransitionSmoother.isTransitioning()) {
     return;
   }
+
+  // Smooth gain control
+  float currentGain = parameters.gain;
+  float previousGain = parameters.gain;
+  if (juce::approximatelyEqual (currentGain, previousGain))
+  {
+    buffer.applyGain (currentGain);
+  }
+  else
+  {
+    buffer.applyGainRamp (0, buffer.getNumSamples(), previousGain, currentGain);
+    parameters.gain = currentGain;
+  }
+
+  //Check for gain change
 
   bypassTransitionSmoother.setDryBuffer(buffer);
 
@@ -141,6 +158,7 @@ void PluginProcessor::getStateInformation(juce::MemoryBlock& destData) {
   juce::ignoreUnused(destData);
 
   // TODO: implement state serialization to JSON
+  juce::MemoryOutputStream (destData, true).writeFloat (parameters.gain);
 }
 
 void PluginProcessor::setStateInformation(const void* data, int sizeInBytes) {
@@ -150,6 +168,7 @@ void PluginProcessor::setStateInformation(const void* data, int sizeInBytes) {
   juce::ignoreUnused(data, sizeInBytes);
 
   // TODO: implement state deserialization from JSON
+  parameters.gain = juce::MemoryInputStream (data, static_cast<size_t> (sizeInBytes), false).readFloat();
 }
 
 juce::AudioProcessorParameter* PluginProcessor::getBypassParameter() const noexcept {
