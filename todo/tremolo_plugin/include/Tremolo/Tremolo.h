@@ -20,11 +20,21 @@ namespace tremolo {
       lfoToSet = waveform;
     }
 
-    void setModeulationRate(float rate) {
+    void setModulationRate(float rate) {
       for (auto& lfo : lfos) {
         lfo.setFrequency(rate);
       }
     }
+
+    void setModulationDepth(float depth) {
+      modulationDepth = depth;
+    }
+
+    float getModulationDepth() {
+
+      return modulationDepth;
+    }
+
 
     void prepare(double sampleRate, int expectedMaxFramesPerBlock) {
       const juce::dsp::ProcessSpec processSpec{
@@ -49,14 +59,8 @@ namespace tremolo {
         const auto lfoValue=getNextLfoValue();
 
         // Calculate modulation depth and value
-        constexpr auto modulationDepth = 0.4f;
-        // Set higher for guaranteed amplitude.
-        //constexpr auto modulationDepth = 0.8f;
-        //const auto modulationValue = modulationDepth + lfoValue + 1.f;
-        // Guarantee output sample has the same or lower amplitude to the input signal.
-        //const auto halfDepth = 0.5f * modulationDepth;
-        const auto modulationValue = modulationDepth * lfoValue + 1.f;;
-
+        // auto modulationDepth = getModulationDepth();   // 0.4f;
+        const auto modulationValue = getModulationDepth() * lfoValue + 1.f;;
 
         // for each channel sample in the frame
         for (const auto channelIndex :
@@ -82,6 +86,8 @@ namespace tremolo {
     }
 
   private:
+    float modulationDepth = 0;
+
     float getNextLfoValue() {
       return lfos[juce::toUnderlyingType(currentLfo)].processSample(0.f);
     }

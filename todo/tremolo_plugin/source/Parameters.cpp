@@ -18,13 +18,24 @@ namespace tremolo {
               juce::AudioParameterFloatAttributes{}.withLabel("Hz")));
     }
 
+      juce::AudioParameterFloat& createModulationDepthParameter(
+        juce::AudioProcessor& processor) {
+        constexpr auto versionHint = 1;
+        return addParameterToProcessor(
+            processor,
+            std::make_unique<juce::AudioParameterFloat>(
+                juce::ParameterID{"modulation.depth", versionHint}, "Modulation depth",
+                juce::NormalisableRange<float>{0.f, 1.f, 0.01f}, 0.5f,
+                juce::AudioParameterFloatAttributes{}.withLabel("")));
+    }
+
     juce::AudioParameterBool& createBypassedParameter(
         juce::AudioProcessor& processor) {
       constexpr auto versionHint = 1;
       return addParameterToProcessor(
           processor,
           std::make_unique<juce::AudioParameterBool>(
-              juce::ParameterID{"bypassed", versionHint}, "MyBypass", false));
+              juce::ParameterID{"bypassed", versionHint}, "Bypass", false));
     }
 
       juce::AudioParameterFloat& createGainParameter(
@@ -34,8 +45,8 @@ namespace tremolo {
             processor,
             std::make_unique<juce::AudioParameterFloat>(
                 juce::ParameterID{"gain", versionHint}, "Gain Adjust",
-                juce::NormalisableRange<float> (0.0f, 1.0f), // parameter range
-                  0.5f));
+                juce::NormalisableRange<float> (.0f, 1.0f), // parameter range
+                  .5f));
     }
 
     juce::AudioParameterChoice& createWaveformParameter(
@@ -45,12 +56,13 @@ namespace tremolo {
           processor,
           std::make_unique<juce::AudioParameterChoice>(
               juce::ParameterID{"modulation.waveform", versionHint},
-              "Modulation waveform", juce::StringArray{"Sine", "Triangle"}, 0));
+              "Modulation Waveform", juce::StringArray{"Sine", "Triangle"}, 0));
     }
   }  // namespace
 
   Parameters::Parameters(juce::AudioProcessor& processor)
       : rate{createModulationRateParameter(processor)},
+        depth{createModulationDepthParameter(processor)},
         bypassed{createBypassedParameter(processor)},
         gain{createGainParameter(processor)},
         waveform{createWaveformParameter(processor)}
