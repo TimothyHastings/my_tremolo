@@ -32,6 +32,7 @@ namespace tremolo {
             }
         }
 
+        // Draw trangle wave form.
         void drawTriangleWaveForm (juce::Graphics& g, juce::Rectangle<float> bounds, float cycles, float phaseOffset)
         {
             juce::Path wavePath;

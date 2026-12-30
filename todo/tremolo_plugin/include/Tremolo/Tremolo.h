@@ -1,5 +1,5 @@
 #pragma once
-
+// Tremolo Class
 namespace tremolo {
   class Tremolo {
   public:

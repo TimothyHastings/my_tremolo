@@ -26,11 +26,12 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
   // Not required if using label.
   // lfoCurveWidthSlider.setTextValueSuffix("");
   lfoCurveLabel.setText("4", juce::dontSendNotification);
+    // Set the initial value.
   lfoCurveWidthSlider.setValue(lfoVisualizer.getCurveWidth());
   lfoCurveLabel.setJustificationType(juce::Justification::centred);
   lfoCurveLabel.attachToComponent(&lfoCurveWidthSlider, true);
 
-
+// Update the curve width and label.
   lfoCurveWidthSlider.onValueChange = [this] {
       lfoVisualizer.setCurveWidth(lfoCurveWidthSlider.getValue());
       std::stringstream stream;

@@ -14,7 +14,7 @@ private:
   juce::ImageComponent logo;
   juce::Slider rateSlider;
   juce::Slider lfoCurveWidthSlider;
-  juce::Label lfoCurveLabel;
+  juce::Label lfoCurveLabel; // Label attached to slider
   LfoVisualizer lfoVisualizer;
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PluginEditor)
