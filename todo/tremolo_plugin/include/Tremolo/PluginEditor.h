@@ -2,6 +2,7 @@
 #include "LfoVisualizer.h"
 
 namespace tremolo {
+
 class PluginEditor : public juce::AudioProcessorEditor {
 public:
   explicit PluginEditor(PluginProcessor&);
@@ -12,7 +13,8 @@ private:
   juce::ImageComponent background;
   juce::ImageComponent logo;
   juce::Slider rateSlider;
-
+  juce::Slider lfoCurveWidthSlider;
+  juce::Label lfoCurveLabel;
   LfoVisualizer lfoVisualizer;
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PluginEditor)

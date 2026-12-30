@@ -15,6 +15,16 @@ namespace tremolo {
             waveType =waveformType;
         }
 
+        void setCurveWidth (float width) {
+            strokeWidth = width;
+            //DBG("Curve Width set to %f" << width);
+            repaint();
+        }
+
+        float getCurveWidth () {
+            return strokeWidth;
+        }
+
         void drawSineWaveForm() {
             sine.startNewSubPath(0.f, halfHeight + amplitude * std::sin(0.f));
             for (const auto &x: std::views::iota(1, getWidth())) {
@@ -52,7 +62,7 @@ namespace tremolo {
             }
 
             g.setColour (juce::Colours::orange);
-            g.strokePath (wavePath, juce::PathStrokeType (2.0f));
+            g.strokePath (wavePath, juce::PathStrokeType (strokeWidth));
         }
 
         void resized() override {

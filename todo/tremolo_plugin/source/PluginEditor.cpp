@@ -14,14 +14,35 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
   rateSlider.setPopupDisplayEnabled(true, true, this);
   rateSlider.setRange(1,30,0.5);
   rateSlider.onValueChange = [this] {
-      DBG("Rate slider value: " << rateSlider.getValue());
+      //DBG("Rate slider value: " << rateSlider.getValue());
   };
   rateSlider.setTextValueSuffix(" Hz");
   addAndMakeVisible(rateSlider);
 
+  lfoCurveWidthSlider.setRange(0, 10,1);
+    // Set false, false so not display popup
+  lfoCurveWidthSlider.setPopupDisplayEnabled(false, false, this);
+  lfoCurveWidthSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
+  // Not required if using label.
+  // lfoCurveWidthSlider.setTextValueSuffix("");
+  lfoCurveLabel.setText("4", juce::dontSendNotification);
+  lfoCurveWidthSlider.setValue(lfoVisualizer.getCurveWidth());
+  lfoCurveLabel.setJustificationType(juce::Justification::centred);
+  lfoCurveLabel.attachToComponent(&lfoCurveWidthSlider, true);
+
+
+  lfoCurveWidthSlider.onValueChange = [this] {
+      lfoVisualizer.setCurveWidth(lfoCurveWidthSlider.getValue());
+      std::stringstream stream;
+      stream << std::fixed << std::setprecision(0) << lfoCurveWidthSlider.getValue();
+      std::string s = stream.str();
+      lfoCurveLabel.setText(s, juce::dontSendNotification);
+  };
+  addAndMakeVisible(lfoCurveWidthSlider);
+
   // Make sure that before the constructor has finished, you've set the
   // editor's size to whatever you need it to be.
-  setSize(540, 270);
+  setSize(540, 300);
 }
 
 void PluginEditor::resized() {
@@ -34,10 +55,13 @@ void PluginEditor::resized() {
   auto rateSliderBounds = bounds;
   rateSliderBounds.removeFromLeft(230);
   rateSliderBounds.removeFromRight(230);
-  rateSliderBounds.removeFromTop(40);
-  rateSliderBounds.removeFromBottom(150);
+  rateSliderBounds.removeFromTop(30);
+  rateSliderBounds.removeFromBottom(180);
   rateSlider.setBounds(rateSliderBounds);
 
-  lfoVisualizer.setBounds(18, 149, 504,92);
+  lfoCurveWidthSlider.setBounds(50, 270, 100, 40);
+
+  lfoVisualizer.setBounds(18, 169, 504,92);
+    //lfoVisualizer.setBounds(18, 149, 504,92);
 }
 }  // namespace tremolo
