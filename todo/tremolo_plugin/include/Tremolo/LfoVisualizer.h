@@ -15,6 +15,12 @@ namespace tremolo {
             waveType =waveformType;
         }
 
+        void setCurveWidth (float width) {
+            strokeWidth = width;
+            DBG("Curve Width set to %f" << width);
+            repaint();
+        }
+
         void drawSineWaveForm() {
             sine.startNewSubPath(0.f, halfHeight + amplitude * std::sin(0.f));
             for (const auto &x: std::views::iota(1, getWidth())) {
@@ -74,7 +80,7 @@ namespace tremolo {
             }
         }
     private:
-        WaveformType waveType = WaveformType::triangle;
+        WaveformType waveType = WaveformType::sine;
         float strokeWidth = 4.0f;
         float height = 92.0f;
         float halfHeight = height / 2.0f;
