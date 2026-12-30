@@ -11,6 +11,7 @@ public:
 private:
   juce::ImageComponent background;
   juce::ImageComponent logo;
+  juce::Slider rateSlider;
 
   LfoVisualizer lfoVisualizer;
 
