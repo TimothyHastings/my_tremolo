@@ -1,5 +1,5 @@
 namespace tremolo {
-    // My Tremolo for GitHub
+    // My Tremolo for GitHub again
 PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
   background.setImage(juce::ImageCache::getFromMemory(
       assets::Background_png, assets::Background_pngSize));
