@@ -1,4 +1,5 @@
 namespace tremolo {
+    // My Tremolo for GitHub
 PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
   background.setImage(juce::ImageCache::getFromMemory(
       assets::Background_png, assets::Background_pngSize));
@@ -9,6 +10,7 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
   addAndMakeVisible(background);
   addAndMakeVisible(logo);
   addAndMakeVisible(lfoVisualizer);
+  // Rate Selector Slide
   rateSlider.setSliderStyle(juce:: Slider:: SliderStyle:: Rotary);
   rateSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
   rateSlider.setPopupDisplayEnabled(true, true, this);

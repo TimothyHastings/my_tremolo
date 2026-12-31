@@ -1,5 +1,5 @@
 #pragma once
-
+// Tremolo Class
 namespace tremolo {
   class Tremolo {
   public:
@@ -47,7 +47,7 @@ namespace tremolo {
         lfo.prepare(processSpec);
       }
     }
-
+    // Main loop
     void process(juce::AudioBuffer<float>& buffer) noexcept {
       // for each frame
       // Ensure smooth transition of oscillator types.
