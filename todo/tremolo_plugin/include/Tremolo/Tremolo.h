@@ -1,5 +1,5 @@
 #pragma once
-// Tremolo Class
+// Tremolo Class to c
 namespace tremolo {
   class Tremolo {
   public:
