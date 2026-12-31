@@ -1,5 +1,4 @@
 namespace tremolo {
-    // My Tremolo for GitHub again
 PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
   background.setImage(juce::ImageCache::getFromMemory(
       assets::Background_png, assets::Background_pngSize));
@@ -10,7 +9,6 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
   addAndMakeVisible(background);
   addAndMakeVisible(logo);
   addAndMakeVisible(lfoVisualizer);
-  // Rate Selector Slide
   rateSlider.setSliderStyle(juce:: Slider:: SliderStyle:: Rotary);
   rateSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
   rateSlider.setPopupDisplayEnabled(true, true, this);
@@ -22,12 +20,24 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
   addAndMakeVisible(rateSlider);
 
   lfoCurveWidthSlider.setRange(0, 10,1);
-  lfoCurveWidthSlider.setPopupDisplayEnabled(true, true, this);
+    // Set false, false so not display popup
+  lfoCurveWidthSlider.setPopupDisplayEnabled(false, false, this);
   lfoCurveWidthSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
-  lfoCurveWidthSlider.setTextValueSuffix("Curve Width");
+  // Not required if using label.
+  // lfoCurveWidthSlider.setTextValueSuffix("");
+  lfoCurveLabel.setText("4", juce::dontSendNotification);
+    // Set the initial value.
+  lfoCurveWidthSlider.setValue(lfoVisualizer.getCurveWidth());
+  lfoCurveLabel.setJustificationType(juce::Justification::centred);
+  lfoCurveLabel.attachToComponent(&lfoCurveWidthSlider, true);
+
+// Update the curve width and label.
   lfoCurveWidthSlider.onValueChange = [this] {
-    // TODO
       lfoVisualizer.setCurveWidth(lfoCurveWidthSlider.getValue());
+      std::stringstream stream;
+      stream << std::fixed << std::setprecision(0) << lfoCurveWidthSlider.getValue();
+      std::string s = stream.str();
+      lfoCurveLabel.setText(s, juce::dontSendNotification);
   };
   addAndMakeVisible(lfoCurveWidthSlider);
 

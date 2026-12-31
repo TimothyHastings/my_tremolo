@@ -21,12 +21,17 @@ namespace tremolo {
             repaint();
         }
 
+        float getCurveWidth () {
+            return strokeWidth;
+        }
+
         void drawSineWaveForm() {
             sine.startNewSubPath(0.f, halfHeight + amplitude * std::sin(0.f));
             for (const auto &x: std::views::iota(1, getWidth())) {
                 sine.lineTo(x, halfHeight + amplitude * std::sin(0.1 * x));
             }
         }
+
 
         void drawTriangleWaveForm (juce::Graphics& g, juce::Rectangle<float> bounds, float cycles, float phaseOffset)
         {
