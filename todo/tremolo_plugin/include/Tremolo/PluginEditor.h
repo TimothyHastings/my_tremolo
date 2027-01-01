@@ -9,6 +9,7 @@ public:
   void resized() override;
 
 private:
+  /* using attachment approach
   class RateSliderListener : public juce::Slider::Listener {
   public:
 
@@ -28,11 +29,13 @@ private:
     juce::AudioParameterFloat& parameter;
     juce::Slider& slider;
   };
+  */
   juce::ImageComponent background;
   juce::ImageComponent logo;
 
   juce::Slider rateSlider;
-  RateSliderListener rateSliderListener; //{rateSlider};
+  //RateSliderListener rateSliderListener; //{rateSlider};
+  juce::SliderParameterAttachment rateAttachment;
 
   juce::Slider lfoCurveWidthSlider;
   juce::Label lfoCurveLabel; // Label attached to slider
