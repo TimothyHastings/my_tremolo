@@ -1,6 +1,7 @@
 namespace tremolo {
 PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
-  background.setImage(juce::ImageCache::getFromMemory(
+    //rateSliderListener{};
+    background.setImage(juce::ImageCache::getFromMemory(
       assets::Background_png, assets::Background_pngSize));
 
   logo.setImage(
@@ -9,13 +10,15 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
   addAndMakeVisible(background);
   addAndMakeVisible(logo);
   addAndMakeVisible(lfoVisualizer);
+    
   rateSlider.setSliderStyle(juce:: Slider:: SliderStyle:: Rotary);
   rateSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
   rateSlider.setPopupDisplayEnabled(true, true, this);
   rateSlider.setRange(1,30,0.5);
-  rateSlider.onValueChange = [this] {
+  // Now handled as a listener - see PluginEditor.h
+  //rateSlider.onValueChange = [this] {
       //DBG("Rate slider value: " << rateSlider.getValue());
-  };
+  //};
   rateSlider.setTextValueSuffix(" Hz");
   addAndMakeVisible(rateSlider);
 
@@ -25,7 +28,9 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
   lfoCurveWidthSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
   // Not required if using label.
   // lfoCurveWidthSlider.setTextValueSuffix("");
-  lfoCurveLabel.setText("4", juce::dontSendNotification);
+  // Set the initial curve value
+  std::string str = std::to_string(lfoVisualizer.getCurveWidth());
+  lfoCurveLabel.setText(str, juce::dontSendNotification);
     // Set the initial value.
   lfoCurveWidthSlider.setValue(lfoVisualizer.getCurveWidth());
   lfoCurveLabel.setJustificationType(juce::Justification::centred);
@@ -36,8 +41,8 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
       lfoVisualizer.setCurveWidth(lfoCurveWidthSlider.getValue());
       std::stringstream stream;
       stream << std::fixed << std::setprecision(0) << lfoCurveWidthSlider.getValue();
-      std::string s = stream.str();
-      lfoCurveLabel.setText(s, juce::dontSendNotification);
+      std::string str = stream.str();
+      lfoCurveLabel.setText(str, juce::dontSendNotification);
   };
   addAndMakeVisible(lfoCurveWidthSlider);
 
@@ -61,8 +66,9 @@ void PluginEditor::resized() {
   rateSlider.setBounds(rateSliderBounds);
 
   lfoCurveWidthSlider.setBounds(50, 270, 100, 40);
+    //lfoCurveWidthSlider.setBounds(50, 270, 100, 40);
 
   lfoVisualizer.setBounds(18, 169, 504,92);
-    //lfoVisualizer.setBounds(18, 149, 504,92);
+    //lfoVisualizer.setBounds(18, 169, 504,92);
 }
 }  // namespace tremolo

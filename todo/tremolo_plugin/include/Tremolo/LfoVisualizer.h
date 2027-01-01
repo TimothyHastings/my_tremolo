@@ -17,7 +17,6 @@ namespace tremolo {
 
         void setCurveWidth (float width) {
             strokeWidth = width;
-            //DBG("Curve Width set to %f" << width);
             repaint();
         }
 
@@ -63,7 +62,7 @@ namespace tremolo {
             }
 
             g.setColour (juce::Colours::orange);
-            g.strokePath (wavePath, juce::PathStrokeType (strokeWidth));
+            g.strokePath (wavePath, juce::PathStrokeType (2.0f));
         }
 
         void resized() override {
@@ -85,8 +84,7 @@ namespace tremolo {
             }
         }
     private:
-        // Change to sine or triangle
-        WaveformType waveType = WaveformType::triangle;
+        WaveformType waveType = WaveformType::sine;
         float strokeWidth = 4.0f;
         float height = 92.0f;
         float halfHeight = height / 2.0f;
