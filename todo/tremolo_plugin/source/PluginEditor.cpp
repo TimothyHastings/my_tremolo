@@ -1,7 +1,8 @@
 namespace tremolo {
-PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
-    //rateSliderListener{};
-    background.setImage(juce::ImageCache::getFromMemory(
+PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
+rateSliderListener{p.getParameterRefs().rate, rateSlider} {
+
+  background.setImage(juce::ImageCache::getFromMemory(
       assets::Background_png, assets::Background_pngSize));
 
   logo.setImage(
@@ -10,7 +11,7 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p) {
   addAndMakeVisible(background);
   addAndMakeVisible(logo);
   addAndMakeVisible(lfoVisualizer);
-    
+
   rateSlider.setSliderStyle(juce:: Slider:: SliderStyle:: Rotary);
   rateSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
   rateSlider.setPopupDisplayEnabled(true, true, this);

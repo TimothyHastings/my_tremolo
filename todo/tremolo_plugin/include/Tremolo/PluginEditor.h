@@ -11,7 +11,8 @@ public:
 private:
   class RateSliderListener : public juce::Slider::Listener {
   public:
-    RateSliderListener(juce::Slider& s) : slider{s} {
+
+    RateSliderListener(juce::AudioParameterFloat& p, juce::Slider& s) : parameter{p}, slider{s} {
       s.addListener(this);
     }
 
@@ -21,15 +22,17 @@ private:
 
     void sliderValueChanged(juce::Slider* s) override{
      DBG("Rate slider value: " << s->getValue());
+      parameter = static_cast<float>(s->getValue());
     }
   private:
+    juce::AudioParameterFloat& parameter;
     juce::Slider& slider;
   };
   juce::ImageComponent background;
   juce::ImageComponent logo;
 
   juce::Slider rateSlider;
-  RateSliderListener rateSliderListener{rateSlider};
+  RateSliderListener rateSliderListener; //{rateSlider};
 
   juce::Slider lfoCurveWidthSlider;
   juce::Label lfoCurveLabel; // Label attached to slider
