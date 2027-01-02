@@ -1,7 +1,8 @@
 namespace tremolo {
 PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
     rateAttachment{p.getParameterRefs().rate, rateSlider},
-    depthAttachment{p.getParameterRefs().depth, depthSlider} {
+    depthAttachment{p.getParameterRefs().depth, depthSlider},
+    rateAttachment2{p.getParameterRefs().rate, rateSlider2}{
 
   background.setImage(juce::ImageCache::getFromMemory(
       assets::Background_png, assets::Background_pngSize));
@@ -29,12 +30,16 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
  rateLabel.setJustificationType(juce::Justification::centred);
  rateLabel.attachToComponent(&rateSlider, true);
  rateLabel.setText("Rate", juce::dontSendNotification);
-    /*
-      rateSlider.onValueChange = [this] {
-          DBG("Rate: " << rateSlider.getValue());
-      };
-  */
-    addAndMakeVisible(rateSlider);
+ addAndMakeVisible(rateSlider);
+
+ rateSlider2.setSliderStyle(juce:: Slider:: SliderStyle:: Rotary);
+ rateSlider2.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
+ rateSlider2.setPopupDisplayEnabled(true, true, this);
+ rateSlider2.setTextValueSuffix(" Hz");
+ rateLabel2.setJustificationType(juce::Justification::centred);
+ rateLabel2.attachToComponent(&rateSlider2, true);
+ rateLabel2.setText("Rate", juce::dontSendNotification);
+ addAndMakeVisible(rateSlider2);
 
   lfoCurveWidthSlider.setRange(0, 10,1);
     // Set false, false so not display popup
@@ -69,8 +74,10 @@ void PluginEditor::resized() {
   background.setBounds(bounds);
   logo.setBounds({16, 16, 105, 24});
 
-  rateSlider.setBounds(250, 50, 70, 70);
   depthSlider.setBounds(50, 50, 70, 70);
+  rateSlider.setBounds(250, 50, 70, 70);
+  rateSlider2.setBounds(400, 50, 70, 70);
+
   lfoCurveWidthSlider.setBounds(50, 270, 100, 40);
     //lfoCurveWidthSlider.setBounds(50, 270, 100, 40);
 
