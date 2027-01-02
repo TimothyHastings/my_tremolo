@@ -14,7 +14,10 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
   addAndMakeVisible(logo);
   addAndMakeVisible(lfoVisualizer);
 
-  depthSlider.setSliderStyle(juce:: Slider:: SliderStyle:: Rotary);
+  depthSlider.setSliderStyle(juce:: Slider:: SliderStyle::Rotary);
+    // ------- Experiment with changing look
+  depthSlider.setColour(juce::Slider::rotarySliderFillColourId, juce::Colours::orange);
+
   depthSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
   depthSlider.setPopupDisplayEnabled(true, true, this);
   depthSlider.setTextValueSuffix(" dB");
@@ -24,6 +27,7 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
   addAndMakeVisible(depthSlider);
 
  rateSlider.setSliderStyle(juce:: Slider:: SliderStyle:: Rotary);
+ rateSlider.setColour(juce::Slider::rotarySliderFillColourId, juce::Colours::green);
  rateSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
  rateSlider.setPopupDisplayEnabled(true, true, this);
  rateSlider.setTextValueSuffix(" Hz");
