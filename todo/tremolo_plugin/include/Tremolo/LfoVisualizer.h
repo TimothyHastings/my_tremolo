@@ -17,8 +17,11 @@ namespace tremolo {
 
         void setCurveWidth (float width) {
             strokeWidth = width;
-            DBG("Curve Width set to %f" << width);
             repaint();
+        }
+
+        float getCurveWidth () {
+            return strokeWidth;
         }
 
         void drawSineWaveForm() {
@@ -27,6 +30,7 @@ namespace tremolo {
                 sine.lineTo(x, halfHeight + amplitude * std::sin(0.1 * x));
             }
         }
+
 
         void drawTriangleWaveForm (juce::Graphics& g, juce::Rectangle<float> bounds, float cycles, float phaseOffset)
         {

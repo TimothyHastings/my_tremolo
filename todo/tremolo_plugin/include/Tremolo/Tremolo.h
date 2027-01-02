@@ -1,5 +1,5 @@
 #pragma once
-// Tremolo Class
+// Tremolo Class Update
 namespace tremolo {
   class Tremolo {
   public:
@@ -118,7 +118,7 @@ namespace tremolo {
       }},
       juce::dsp::Oscillator<float>{triangle}};
 
-    LfoWaveform currentLfo = LfoWaveform::sine;
+    LfoWaveform currentLfo = LfoWaveform::triangle;
     LfoWaveform lfoToSet = currentLfo;
     };
 }  // namespace tremolo

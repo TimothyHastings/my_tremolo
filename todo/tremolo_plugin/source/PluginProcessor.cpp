@@ -115,8 +115,9 @@ void PluginProcessor::processBlock(juce::AudioBuffer<float>& buffer,
   bypassTransitionSmoother.setBypass(parameters.bypassed);
   buffer.applyGain(parameters.gain.get());
 
-  // TODO: Modulation depth
-  tremolo.setModulationDepth(parameters.depth);
+  //DBG(parameters.rate.get());
+  //
+  //DBG(parameters.depth);
 
   // Waveform
   tremolo.setLfoWaveform(static_cast<Tremolo::LfoWaveform>(parameters.waveform.getIndex()));
@@ -170,6 +171,10 @@ void PluginProcessor::setStateInformation(const void* data, int sizeInBytes) {
   }
   // Smooth transitions
   bypassTransitionSmoother.setBypassForced(parameters.bypassed.get());
+}
+
+Parameters& PluginProcessor::getParameterRefs() noexcept {
+  return parameters;
 }
 
 juce::AudioProcessorParameter* PluginProcessor::getBypassParameter() const noexcept {
