@@ -34,8 +34,12 @@ private:
   juce::ImageComponent logo;
 
   juce::Slider rateSlider;
-  //RateSliderListener rateSliderListener; //{rateSlider};
+  juce::Label rateLabel;
   juce::SliderParameterAttachment rateAttachment;
+
+  juce::Slider depthSlider;
+  juce::Label depthLabel;
+  juce::SliderParameterAttachment depthAttachment;
 
   juce::Slider lfoCurveWidthSlider;
   juce::Label lfoCurveLabel; // Label attached to slider

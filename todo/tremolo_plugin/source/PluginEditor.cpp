@@ -1,6 +1,7 @@
 namespace tremolo {
 PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
-    rateAttachment{p.getParameterRefs().rate, rateSlider} {
+    rateAttachment{p.getParameterRefs().rate, rateSlider},
+    depthAttachment{p.getParameterRefs().depth, depthSlider} {
 
   background.setImage(juce::ImageCache::getFromMemory(
       assets::Background_png, assets::Background_pngSize));
@@ -12,24 +13,33 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
   addAndMakeVisible(logo);
   addAndMakeVisible(lfoVisualizer);
 
-  rateSlider.setSliderStyle(juce:: Slider:: SliderStyle:: Rotary);
-  rateSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
-  rateSlider.setPopupDisplayEnabled(true, true, this);
-  //rateSlider.setRange(1,30,0.5);
-  // Now handled as a listener - see PluginEditor.h
-  //rateSlider.onValueChange = [this] {
-      //DBG("Rate slider value: " << rateSlider.getValue());
-  //};
-  rateSlider.setTextValueSuffix(" Hz");
-  addAndMakeVisible(rateSlider);
+  depthSlider.setSliderStyle(juce:: Slider:: SliderStyle:: Rotary);
+  depthSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
+  depthSlider.setPopupDisplayEnabled(true, true, this);
+  depthSlider.setTextValueSuffix(" dB");
+  depthLabel.setJustificationType(juce::Justification::centred);
+  depthLabel.attachToComponent(&depthSlider, true);
+  depthLabel.setText("Depth", juce::dontSendNotification);
+  addAndMakeVisible(depthSlider);
+
+ rateSlider.setSliderStyle(juce:: Slider:: SliderStyle:: Rotary);
+ rateSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
+ rateSlider.setPopupDisplayEnabled(true, true, this);
+ rateSlider.setTextValueSuffix(" Hz");
+ rateLabel.setJustificationType(juce::Justification::centred);
+ rateLabel.attachToComponent(&rateSlider, true);
+ rateLabel.setText("Rate", juce::dontSendNotification);
+    /*
+      rateSlider.onValueChange = [this] {
+          DBG("Rate: " << rateSlider.getValue());
+      };
+  */
+    addAndMakeVisible(rateSlider);
 
   lfoCurveWidthSlider.setRange(0, 10,1);
     // Set false, false so not display popup
   lfoCurveWidthSlider.setPopupDisplayEnabled(false, false, this);
   lfoCurveWidthSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
-  // Not required if using label.
-  // lfoCurveWidthSlider.setTextValueSuffix("");
-  // Set the initial curve value
   std::string str = std::to_string(lfoVisualizer.getCurveWidth());
   lfoCurveLabel.setText(str, juce::dontSendNotification);
     // Set the initial value.
@@ -45,6 +55,7 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
       std::string str = stream.str();
       lfoCurveLabel.setText(str, juce::dontSendNotification);
   };
+
   addAndMakeVisible(lfoCurveWidthSlider);
 
   // Make sure that before the constructor has finished, you've set the
@@ -56,16 +67,10 @@ void PluginEditor::resized() {
   const auto bounds = getLocalBounds();
 
   background.setBounds(bounds);
-
   logo.setBounds({16, 16, 105, 24});
 
-  auto rateSliderBounds = bounds;
-  rateSliderBounds.removeFromLeft(230);
-  rateSliderBounds.removeFromRight(230);
-  rateSliderBounds.removeFromTop(30);
-  rateSliderBounds.removeFromBottom(180);
-  rateSlider.setBounds(rateSliderBounds);
-
+  rateSlider.setBounds(250, 50, 70, 70);
+  depthSlider.setBounds(50, 50, 70, 70);
   lfoCurveWidthSlider.setBounds(50, 270, 100, 40);
     //lfoCurveWidthSlider.setBounds(50, 270, 100, 40);
 
